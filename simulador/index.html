@@ -191,15 +191,68 @@
   .order-panel .two > div:not(.order-guide) { grid-row: auto; }
 }
 #cupLiquid.refill-empty{transition:none}
-</style><header><small>PROCESSO DIGITAL • SIMULAÇÃO</small><h1>Máquina de bebidas ABS</h1><p>Do pedido no PDV à retirada da bebida e ao refil por QR Code.</p><p style="margin-top:10px;font-size:14px;color:#e2f5f3">Discovery e todo o processo realizados por <strong>Berta Batista</strong>.</p></header><dialog id="pickupDialog" class="intro-dialog postit" aria-labelledby="pickupTitle" aria-describedby="pickupText"><h2 id="pickupTitle">Sua bebida está pronta!</h2><p id="pickupText">Seu ticket com o QR Code do refil está na saída de tickets, logo abaixo. Mantenha o copo na máquina para usar o refil.</p><button type="button" id="pickupOk" class="primary" autofocus>OK, mostrar QR Code</button></dialog><dialog id="bpmnDialog" class="intro-dialog" aria-labelledby="bpmnTitle"><button type="button" class="intro-close" id="bpmnClose" aria-label="Fechar solicitação">×</button><h2 id="bpmnTitle">Solicitar acesso ao BPMN</h2><p>Informe seu nome e e-mail para solicitar o fluxo completo. Berta Batista avaliará o pedido e poderá encaminhar o material.</p><form action="https://formsubmit.co/bertareg@hotmail.com" method="POST"><input type="hidden" name="_next" value="https://bertat2c.github.io/projetos/abs/"><input type="hidden" name="_subject" value="Solicitação de acesso ao BPMN — Máquina ABS"><input type="hidden" name="Projeto" value="Máquina ABS — Fluxo operacional completo"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><label>Nome<input name="nome" autocomplete="name" maxlength="100" required></label><label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="primary">Solicitar acesso</button></form></dialog><dialog id="introDialog" class="intro-dialog postit" aria-labelledby="introTitle"><button type="button" class="intro-close" id="introClose" aria-label="Fechar">×</button><h2 id="introTitle">Simule um envio de pedido à máquina ABS</h2><p>Configure o pedido no ponto de venda (caixa) e acompanhe o preparo da bebida, a retirada e o refil por QR Code.</p><button type="button" id="introStart" class="primary">Começar simulação</button></dialog><main class="wrap"><section class="panel order-panel"><div id="orderGuide" class="order-guide" hidden><span class="order-guide-finger" aria-hidden="true">👆</span><span id="orderGuideText" role="status" aria-live="polite"></span><button type="button" id="orderGuideNext" aria-label="Ir para o próximo campo"><span class="guide-next-label">Próximo</span><span class="guide-arrow" aria-hidden="true">↓</span></button></div><h2>Ponto de venda (caixa)</h2><div id="pdvDisplay" class="pdv-display" role="status" aria-live="polite"><small>STATUS DO PEDIDO • ABS</small><strong id="pdvNumber">Aguardando pedido</strong><span id="pdvState">PDV conectado</span><span id="pdvAlert" hidden></span></div><div class="two"><div><label for="code">Nome do cliente</label><input id="code" value="Carlos" maxlength="32" autocomplete="off"></div><div><label for="scenario">Cenário</label><select id="scenario"><option value="ok">Normal</option><option value="stock">Estoque mínimo</option><option value="fail">Falha no envio</option></select></div></div><div class="two"><div><label for="type">Bebida</label><select id="type"><option>Suco</option><option>Refrigerante</option></select></div><div><label for="flavor">Sabor</label><select id="flavor"></select></div></div><div class="two"><div><label for="size">Volume</label><select id="size"></select></div><div><label for="ice">Gelo</label><select id="ice"><option value="yes">Com gelo</option><option value="no">Sem gelo</option></select></div></div><label for="mode">Modalidade</label><select id="mode"><option>Restaurante</option><option>Delivery</option></select><p class="order-note" id="deliveryNote" hidden>Entrega com tampa sem furo. O ticket do QR Code deve ser enviado junto com o motoboy.</p><div class="buttons"><button id="start" class="primary">▶ Simular pedido</button><button id="pause" disabled>Pausar</button><button id="reset">Reiniciar</button></div>
-</section><section class="panel machine-panel"><div class="machine-heading"><h2>Máquina ABS</h2><aside id="machineGuide" class="machine-guide postit" aria-label="Como simular um pedido" hidden><strong>Preencha os dados no ponto de venda (caixa).</strong><p>Clique em <b>Simular pedido</b> e veja o que acontece na máquina ABS.</p></aside></div><div class="cabinet"><div class="dispenser"><svg class="machine" viewBox="0 0 320 260" role="img" aria-label="Ilustração animada da máquina de bebidas"><rect x="48" y="12" width="224" height="236" rx="18" fill="#213e4b"/><rect x="61" y="25" width="198" height="63" rx="9" fill="#10303f" stroke="#65d6c5"/><circle cx="76" cy="39" r="4" fill="#6ce3ab"/><text x="160" y="45" text-anchor="middle" fill="#9ce8d4" font-size="11" font-weight="bold">ABS • PAINEL DIGITAL</text><text id="screen1" x="160" y="63" text-anchor="middle" fill="white" font-size="12">Aguardando pedido</text><text id="screen2" x="160" y="77" text-anchor="middle" fill="#9ce8d4" font-size="10">PDV conectado</text><rect x="83" y="99" width="154" height="131" rx="12" fill="#112b38"/><rect x="146" y="105" width="28" height="15" rx="4" fill="#9eb4bc"/><rect x="153" y="119" width="14" height="11" rx="2" fill="#758e98"/><path id="stream" d="M160 130V177" stroke="#fbb847" stroke-width="7" stroke-linecap="round"/><g id="cup" opacity="0"><path d="M131 156L139 214H181L189 156Z" fill="#e4f6f4" stroke="#c0d8d8" stroke-width="2"/><clipPath id="cupclip"><path d="M131 156L139 214H181L189 156Z"/></clipPath><rect id="cupLiquid" x="130" y="214" width="60" height="0" fill="#ecb144" clip-path="url(#cupclip)"/><g id="cubes" opacity="0" fill="#e9fbff" stroke="#b1dbe2"><rect x="143" y="178" width="10" height="10" rx="2" transform="rotate(-14 148 183)"/><rect x="157" y="184" width="10" height="10" rx="2"/><rect x="169" y="175" width="10" height="10" rx="2" transform="rotate(13 174 180)"/></g><g id="lid" opacity="0"><rect x="129" y="151" width="62" height="7" rx="3" fill="#c2d9df" stroke="#a1b7bf" stroke-width=".8"/><ellipse id="lidHole" cx="160" cy="153" rx="5" ry="1.6" fill="#213e4b" opacity="0"/></g><g id="cupLabel"><rect x="134" y="194" width="52" height="13" rx="2" fill="#fff" opacity=".95"/><text id="cupNumber" x="160" y="203" font-size="7" text-anchor="middle" font-weight="bold" fill="#102c40"></text></g></g><rect x="95" y="220" width="130" height="6" rx="3" fill="#57717b"/></svg></div><div class="refill-console">
+
+.sim-header{padding-block:16px}
+.sim-nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:#102c40;
+  border-bottom:1px solid #476877;
+  box-shadow:0 4px 14px #102c4026;
+}
+.sim-nav-inner{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  width:min(100%,48rem);
+  margin-inline:auto;
+  padding:8px clamp(10px,2vw,18px);
+}
+.sim-nav a{
+  display:grid;
+  place-items:center;
+  min-height:44px;
+  padding:7px 5px;
+  border:1px solid #577a88;
+  border-radius:9px;
+  background:#1c4050;
+  color:#fff;
+  font-size:clamp(.875rem,2.2vw,1rem);
+  font-weight:700;
+  line-height:1.2;
+  text-align:center;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+.sim-nav a:hover,.sim-nav a[aria-current="location"]{
+  border-color:#94e3da;
+  background:#d9f5ef;
+  color:#102c40;
+}
+.sim-nav a:focus-visible{outline:3px solid #94e3da;outline-offset:2px}
+html{scroll-padding-top:calc(var(--sim-nav-height,5.25rem) + 10px)}
+.wrap > section:target{border-color:#087e83}
+@media(max-width:420px){.sim-header{padding-inline:12px}.sim-nav-inner{gap:5px}}
+
+</style>
+<header class="sim-header"><h1>Máquina de bebidas ABS</h1></header>
+<nav id="simNav" class="sim-nav" aria-label="Seções do simulador">
+  <div class="sim-nav-inner">
+    <a href="#ponto-de-venda">Ponto de venda (caixa)</a>
+    <a href="#maquina-de-bebidas">Máquina de bebidas</a>
+    <a href="#passo-a-passo">Passo a passo operacional</a>
+  </div>
+</nav>
+<dialog id="pickupDialog" class="intro-dialog postit" aria-labelledby="pickupTitle" aria-describedby="pickupText"><h2 id="pickupTitle">Sua bebida está pronta!</h2><p id="pickupText">Seu ticket com o QR Code do refil está na saída de tickets, logo abaixo. Mantenha o copo na máquina para usar o refil.</p><button type="button" id="pickupOk" class="primary" autofocus>OK, mostrar QR Code</button></dialog><dialog id="bpmnDialog" class="intro-dialog" aria-labelledby="bpmnTitle"><button type="button" class="intro-close" id="bpmnClose" aria-label="Fechar solicitação">×</button><h2 id="bpmnTitle">Solicitar acesso ao BPMN</h2><p>Informe seu nome e e-mail para solicitar o fluxo completo.</p><form action="https://formsubmit.co/bertareg@hotmail.com" method="POST"><input type="hidden" name="_next" value="https://bertat2c.github.io/projetos/abs/"><input type="hidden" name="_subject" value="Solicitação de acesso ao BPMN — Máquina ABS"><input type="hidden" name="Projeto" value="Máquina ABS — Fluxo operacional completo"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><label>Nome<input name="nome" autocomplete="name" maxlength="100" required></label><label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="primary">Solicitar acesso</button></form></dialog><dialog id="introDialog" class="intro-dialog postit" aria-labelledby="introTitle"><button type="button" class="intro-close" id="introClose" aria-label="Fechar">×</button><h2 id="introTitle">Simule um envio de pedido à máquina ABS</h2><p>Configure o pedido no ponto de venda (caixa) e acompanhe o preparo na máquina.</p><button type="button" id="introStart" class="primary">Começar simulação</button></dialog><main class="wrap"><section class="panel order-panel" id="ponto-de-venda" tabindex="-1"><div id="orderGuide" class="order-guide" hidden><span class="order-guide-finger" aria-hidden="true">👆</span><span id="orderGuideText" role="status" aria-live="polite"></span><button type="button" id="orderGuideNext" aria-label="Ir para o próximo campo"><span class="guide-next-label">Próximo</span><span class="guide-arrow" aria-hidden="true">↓</span></button></div><h2>Ponto de venda (caixa)</h2><div id="pdvDisplay" class="pdv-display" role="status" aria-live="polite"><small>STATUS DO PEDIDO • ABS</small><strong id="pdvNumber">Aguardando pedido</strong><span id="pdvState">PDV conectado</span><span id="pdvAlert" hidden></span></div><div class="two"><div><label for="code">Nome do cliente</label><input id="code" value="Carlos" maxlength="32" autocomplete="off"></div><div><label for="scenario">Cenário</label><select id="scenario"><option value="ok">Normal</option><option value="stock">Estoque mínimo</option><option value="fail">Falha no envio</option></select></div></div><div class="two"><div><label for="type">Bebida</label><select id="type"><option>Suco</option><option>Refrigerante</option></select></div><div><label for="flavor">Sabor</label><select id="flavor"></select></div></div><div class="two"><div><label for="size">Volume</label><select id="size"></select></div><div><label for="ice">Gelo</label><select id="ice"><option value="yes">Com gelo</option><option value="no">Sem gelo</option></select></div></div><label for="mode">Modalidade</label><select id="mode"><option>Restaurante</option><option>Delivery</option></select><p class="order-note" id="deliveryNote" hidden>Entrega com tampa sem furo. O ticket do QR Code deve ser enviado junto com o motoboy.</p><div class="buttons"><button id="start" class="primary">▶ Simular pedido</button><button id="pause" disabled>Pausar</button><button id="reset">Reiniciar</button></div>
+</section><section class="panel machine-panel" id="maquina-de-bebidas" tabindex="-1"><div class="machine-heading"><h2>Máquina ABS</h2><aside id="machineGuide" class="machine-guide postit" aria-label="Como simular um pedido" hidden><strong>Preencha os dados no ponto de venda (caixa).</strong><p>Clique em <b>Simular pedido</b> e veja o que acontece na máquina ABS.</p></aside></div><div class="cabinet"><div class="dispenser"><svg class="machine" viewBox="0 0 320 260" role="img" aria-label="Ilustração animada da máquina de bebidas"><rect x="48" y="12" width="224" height="236" rx="18" fill="#213e4b"/><rect x="61" y="25" width="198" height="63" rx="9" fill="#10303f" stroke="#65d6c5"/><circle cx="76" cy="39" r="4" fill="#6ce3ab"/><text x="160" y="45" text-anchor="middle" fill="#9ce8d4" font-size="11" font-weight="bold">ABS • PAINEL DIGITAL</text><text id="screen1" x="160" y="63" text-anchor="middle" fill="white" font-size="12">Aguardando pedido</text><text id="screen2" x="160" y="77" text-anchor="middle" fill="#9ce8d4" font-size="10">PDV conectado</text><rect x="83" y="99" width="154" height="131" rx="12" fill="#112b38"/><rect x="146" y="105" width="28" height="15" rx="4" fill="#9eb4bc"/><rect x="153" y="119" width="14" height="11" rx="2" fill="#758e98"/><path id="stream" d="M160 130V177" stroke="#fbb847" stroke-width="7" stroke-linecap="round"/><g id="cup" opacity="0"><path d="M131 156L139 214H181L189 156Z" fill="#e4f6f4" stroke="#c0d8d8" stroke-width="2"/><clipPath id="cupclip"><path d="M131 156L139 214H181L189 156Z"/></clipPath><rect id="cupLiquid" x="130" y="214" width="60" height="0" fill="#ecb144" clip-path="url(#cupclip)"/><g id="cubes" opacity="0" fill="#e9fbff" stroke="#b1dbe2"><rect x="143" y="178" width="10" height="10" rx="2" transform="rotate(-14 148 183)"/><rect x="157" y="184" width="10" height="10" rx="2"/><rect x="169" y="175" width="10" height="10" rx="2" transform="rotate(13 174 180)"/></g><g id="lid" opacity="0"><rect x="129" y="151" width="62" height="7" rx="3" fill="#c2d9df" stroke="#a1b7bf" stroke-width=".8"/><ellipse id="lidHole" cx="160" cy="153" rx="5" ry="1.6" fill="#213e4b" opacity="0"/></g><g id="cupLabel"><rect x="134" y="194" width="52" height="13" rx="2" fill="#fff" opacity=".95"/><text id="cupNumber" x="160" y="203" font-size="7" text-anchor="middle" font-weight="bold" fill="#102c40"></text></g></g><rect x="95" y="220" width="130" height="6" rx="3" fill="#57717b"/></svg></div><div class="refill-console">
 <div class="console-display"><small>REFIL • ACESSO POR QR CODE</small><div id="refillClock">--:--</div><p id="refillMessage" aria-live="polite">Aguardando emissão do ticket</p></div>
 <div class="choice-label">Escolha sua bebida</div><div id="drinkButtons" class="drink-buttons"></div>
 <label class="ice-control"><input type="checkbox" id="refillIce" disabled> Adicionar gelo</label>
 <div class="ticket-area"><div class="printer"><span>IMPRESSORA DE TICKET</span><div class="printer-slot"></div><button id="ticket" class="ticket" hidden draggable="false" aria-label="Ticket QR Code. Clique ou arraste até o leitor"><strong>ABS • REFIL</strong><canvas id="qr" width="180" height="180"></canvas><span id="ticketNumber"></span><small>Válido por 30 minutos</small></button></div>
 <button id="reader" class="reader" disabled><span class="scan-icon">▣</span><strong>LEITOR QR CODE</strong><small>Arraste o ticket aqui</small></button></div>
 <p id="ticketHint" class="ticket-hint">O ticket será impresso na etapa 11.</p><button id="expireDemo" class="expire-demo" hidden>Simular fim dos 30 minutos</button></div></div><p id="status" role="status">Pronto para simular.</p></section>
-<section class="panel flow-panel"><h2>Passo a passo operacional</h2><div class="branch" id="branches"></div><div class="progress"><div id="bar" style="width:0"></div></div><div class="flow" id="flow" aria-label="Passo a passo de execução"></div><button type="button" id="requestBpmn" class="primary bpmn-request">Quer conhecer o fluxo em BPMN?</button><div class="info"><strong id="detailTitle">Explore as etapas</strong><p id="detail">Clique em uma etapa para consultar seu funcionamento ou execute uma simulação automática.</p></div><div class="info"><strong>Histórico da execução</strong><div id="log" class="log" aria-live="polite">Nenhum pedido executado.</div></div></section></main><div class="foot"><b>Nota de leitura:</b> reconstrução demonstrativa a partir do BPMN enviado. O texto exato de alguns painéis e o limite de estoque precisam de validação. A regra de gelo (6 pedras para refrigerante, 12 para suco) segue a documentação do estudo. Falhas e estoque são cenários demonstrativos, não requisitos de produção validados. Os gateways foram interpretados como escolhas para um pedido individual. A simulação não se conecta a um PDV real.</div>
+<section class="panel flow-panel" id="passo-a-passo" tabindex="-1"><h2>Passo a passo operacional</h2><div class="branch" id="branches"></div><div class="progress"><div id="bar" style="width:0"></div></div><div class="flow" id="flow" aria-label="Passo a passo de execução"></div><button type="button" id="requestBpmn" class="primary bpmn-request">Quer conhecer o fluxo em BPMN?</button><div class="info"><strong id="detailTitle">Explore as etapas</strong><p id="detail">Clique em uma etapa para consultar seu funcionamento ou execute uma simulação automática.</p></div><div class="info"><strong>Histórico da execução</strong><div id="log" class="log" aria-live="polite">Nenhum pedido executado.</div></div></section></main><div class="foot"><b>Nota de leitura:</b> reconstrução demonstrativa a partir do BPMN enviado. O texto exato de alguns painéis e o limite de estoque precisam de validação. A regra de gelo (6 pedras para refrigerante, 12 para suco) segue a documentação do estudo. Falhas e estoque são cenários demonstrativos, não requisitos de produção validados. Os gateways foram interpretados como escolhas para um pedido individual. A simulação não se conecta a um PDV real.</div>
 <script>
 /* QRCode for JavaScript, Kazuhiko Arase (MIT). */
 const QRCodeLocal=(()=>{const modules={"./QR8bitByte":function(require,module,exports){
@@ -1551,7 +1604,7 @@ $('type').onchange=update;fields.filter(x=>x!=='type').forEach(id=>$(id).onchang
   screen(steps[idx][0], steps[idx][1]);
   if (idx === 7) $('stream').classList.add('pouring');
   schedule(left, stepCallback);
-};initRefill();update();reset();$('introClose').onclick=()=> $('introDialog').close();$('introStart').onclick=()=> $('introDialog').close();
+};initRefill();update();reset();$('introClose').onclick=()=> $('introDialog').close();$('introStart').onclick=()=> $('introDialog').close('start');
 const orderGuideSteps = [
   ['code', 'Coloque o nome do cliente.'],
   ['scenario', 'Inclua o cenário.'],
@@ -1672,7 +1725,27 @@ $('code').addEventListener('keydown', event => {
 });
 $('start').addEventListener('click', () => showOrderGuide(orderGuideSteps.length));
 $('reset').addEventListener('click', () => showOrderGuide(0, true));
-$('introDialog').addEventListener('close',()=>showOrderGuide(0,true));$('introDialog').showModal();
+const simNav = $('simNav');
+const simNavLinks = [...simNav.querySelectorAll('a')];
+
+function updateSimNav() {
+  simNavLinks.forEach(link => {
+    if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--sim-nav-height', simNav.offsetHeight + 'px');
+}).observe(simNav);
+window.addEventListener('hashchange', updateSimNav);
+updateSimNav();
+
+const introDialog = $('introDialog');
+introDialog.addEventListener('close', () => {
+  if (introDialog.returnValue === 'start') showOrderGuide(0, true);
+});
+if (!simNavLinks.some(link => link.hash === location.hash)) introDialog.showModal();
 $('pickupOk').addEventListener('click', () => $('pickupDialog').close('ticket'));
 $('pickupDialog').addEventListener('close', () => {
   if (!running || idx !== 10) return;
