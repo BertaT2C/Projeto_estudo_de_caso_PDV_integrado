@@ -122,7 +122,26 @@
 .machine-guide.postit{max-width:26rem;flex:1 1 230px;padding:25px 14px 12px;font-size:14px;line-height:1.4}
 .machine-guide[hidden]{display:none}
 .machine-guide p{margin:4px 0 0}
-</style><header><small>PROCESSO DIGITAL • SIMULAÇÃO</small><h1>Máquina de bebidas ABS</h1><p>Do pedido no PDV à retirada da bebida e ao refil por QR Code.</p><p style="margin-top:10px;font-size:14px;color:#e2f5f3">Discovery e todo o processo realizados por <strong>Berta Batista</strong>.</p></header><dialog id="bpmnDialog" class="intro-dialog" aria-labelledby="bpmnTitle"><button type="button" class="intro-close" id="bpmnClose" aria-label="Fechar solicitação">×</button><h2 id="bpmnTitle">Solicitar acesso ao BPMN</h2><p>Informe seu nome e e-mail para solicitar o fluxo completo. Berta Batista avaliará o pedido e poderá encaminhar o material.</p><form action="https://formsubmit.co/bertareg@hotmail.com" method="POST"><input type="hidden" name="_next" value="https://bertat2c.github.io/projetos/abs/"><input type="hidden" name="_subject" value="Solicitação de acesso ao BPMN — Máquina ABS"><input type="hidden" name="Projeto" value="Máquina ABS — Fluxo operacional completo"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><label>Nome<input name="nome" autocomplete="name" maxlength="100" required></label><label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="primary">Solicitar acesso</button></form></dialog><dialog id="introDialog" class="intro-dialog postit" aria-labelledby="introTitle"><button type="button" class="intro-close" id="introClose" aria-label="Fechar">×</button><h2 id="introTitle">Simule um envio de pedido à máquina ABS</h2><p>Configure o pedido no ponto de venda (caixa) e acompanhe o preparo da bebida, a retirada e o refil por QR Code.</p><button type="button" id="introStart" class="primary">Começar simulação</button></dialog><main class="wrap"><section class="panel order-panel"><h2>Ponto de venda (caixa)</h2><div id="pdvDisplay" class="pdv-display" role="status" aria-live="polite"><small>STATUS DO PEDIDO • ABS</small><strong id="pdvNumber">Aguardando pedido</strong><span id="pdvState">PDV conectado</span><span id="pdvAlert" hidden></span></div><div class="two"><div><label for="code">Nome do cliente</label><input id="code" value="Carlos" maxlength="32" autocomplete="off"></div><div><label for="scenario">Cenário</label><select id="scenario"><option value="ok">Normal</option><option value="stock">Estoque mínimo</option><option value="fail">Falha no envio</option></select></div></div><div class="two"><div><label for="type">Bebida</label><select id="type"><option>Suco</option><option>Refrigerante</option></select></div><div><label for="flavor">Sabor</label><select id="flavor"></select></div></div><div class="two"><div><label for="size">Volume</label><select id="size"></select></div><div><label for="ice">Gelo</label><select id="ice"><option value="yes">Com gelo</option><option value="no">Sem gelo</option></select></div></div><label for="mode">Modalidade</label><select id="mode"><option>Restaurante</option><option>Delivery</option></select><p class="order-note" id="deliveryNote" hidden>Entrega com tampa sem furo. O ticket do QR Code deve ser enviado junto com o motoboy.</p><div class="buttons"><button id="start" class="primary">▶ Simular pedido</button><button id="pause" disabled>Pausar</button><button id="reset">Reiniciar</button></div>
+
+.order-panel .guide-target{outline:3px solid #ae7417;outline-offset:3px}
+.order-guide{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:9px 10px;background:#fff1a6;border:1px solid #dcc66c;border-radius:6px;color:#3d321c;font-size:14px;line-height:1.4}
+.order-guide[hidden],.order-guide button[hidden]{display:none}
+.order-guide-finger{flex:none;font-size:23px;animation:guidePoint 1s ease-in-out infinite alternate}
+.order-guide button{margin-left:auto;flex:none;background:#fff9db;color:#433113;border:1px solid #a87825;min-height:44px;padding:5px 10px}
+.order-guide .guide-arrow{display:none}
+.order-panel .two > .order-guide{grid-column:1/-1}
+.order-panel .buttons > .order-guide{flex-basis:100%;order:1}
+@media(min-width:721px){.order-panel .two > div:not(.order-guide){grid-row:1}}
+.machine-heading .order-guide{margin:0 0 0 auto;flex:1 1 230px;max-width:26rem}
+@keyframes guidePoint{to{transform:translateY(-4px)}}
+@media(max-width:720px){
+  .order-panel .two{grid-template-columns:1fr}
+  .order-guide .guide-arrow{display:inline;font-size:22px}
+  .order-guide .guide-next-label{display:none}
+  .order-guide-finger,.machine-heading .order-guide .guide-arrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){.order-guide-finger{animation:none}}
+</style><header><small>PROCESSO DIGITAL • SIMULAÇÃO</small><h1>Máquina de bebidas ABS</h1><p>Do pedido no PDV à retirada da bebida e ao refil por QR Code.</p><p style="margin-top:10px;font-size:14px;color:#e2f5f3">Discovery e todo o processo realizados por <strong>Berta Batista</strong>.</p></header><dialog id="bpmnDialog" class="intro-dialog" aria-labelledby="bpmnTitle"><button type="button" class="intro-close" id="bpmnClose" aria-label="Fechar solicitação">×</button><h2 id="bpmnTitle">Solicitar acesso ao BPMN</h2><p>Informe seu nome e e-mail para solicitar o fluxo completo. Berta Batista avaliará o pedido e poderá encaminhar o material.</p><form action="https://formsubmit.co/bertareg@hotmail.com" method="POST"><input type="hidden" name="_next" value="https://bertat2c.github.io/projetos/abs/"><input type="hidden" name="_subject" value="Solicitação de acesso ao BPMN — Máquina ABS"><input type="hidden" name="Projeto" value="Máquina ABS — Fluxo operacional completo"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><label>Nome<input name="nome" autocomplete="name" maxlength="100" required></label><label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="primary">Solicitar acesso</button></form></dialog><dialog id="introDialog" class="intro-dialog postit" aria-labelledby="introTitle"><button type="button" class="intro-close" id="introClose" aria-label="Fechar">×</button><h2 id="introTitle">Simule um envio de pedido à máquina ABS</h2><p>Configure o pedido no ponto de venda (caixa) e acompanhe o preparo da bebida, a retirada e o refil por QR Code.</p><button type="button" id="introStart" class="primary">Começar simulação</button></dialog><main class="wrap"><section class="panel order-panel"><div id="orderGuide" class="order-guide" hidden><span class="order-guide-finger" aria-hidden="true">👆</span><span id="orderGuideText" role="status" aria-live="polite"></span><button type="button" id="orderGuideNext" aria-label="Ir para o próximo campo"><span class="guide-next-label">Próximo</span><span class="guide-arrow" aria-hidden="true">↓</span></button></div><h2>Ponto de venda (caixa)</h2><div id="pdvDisplay" class="pdv-display" role="status" aria-live="polite"><small>STATUS DO PEDIDO • ABS</small><strong id="pdvNumber">Aguardando pedido</strong><span id="pdvState">PDV conectado</span><span id="pdvAlert" hidden></span></div><div class="two"><div><label for="code">Nome do cliente</label><input id="code" value="Carlos" maxlength="32" autocomplete="off"></div><div><label for="scenario">Cenário</label><select id="scenario"><option value="ok">Normal</option><option value="stock">Estoque mínimo</option><option value="fail">Falha no envio</option></select></div></div><div class="two"><div><label for="type">Bebida</label><select id="type"><option>Suco</option><option>Refrigerante</option></select></div><div><label for="flavor">Sabor</label><select id="flavor"></select></div></div><div class="two"><div><label for="size">Volume</label><select id="size"></select></div><div><label for="ice">Gelo</label><select id="ice"><option value="yes">Com gelo</option><option value="no">Sem gelo</option></select></div></div><label for="mode">Modalidade</label><select id="mode"><option>Restaurante</option><option>Delivery</option></select><p class="order-note" id="deliveryNote" hidden>Entrega com tampa sem furo. O ticket do QR Code deve ser enviado junto com o motoboy.</p><div class="buttons"><button id="start" class="primary">▶ Simular pedido</button><button id="pause" disabled>Pausar</button><button id="reset">Reiniciar</button></div>
 </section><section class="panel machine-panel"><div class="machine-heading"><h2>Máquina ABS</h2><aside id="machineGuide" class="machine-guide postit" aria-label="Como simular um pedido" hidden><strong>Preencha os dados no ponto de venda (caixa).</strong><p>Clique em <b>Simular pedido</b> e veja o que acontece na máquina ABS.</p></aside></div><div class="cabinet"><div class="dispenser"><svg class="machine" viewBox="0 0 320 260" role="img" aria-label="Ilustração animada da máquina de bebidas"><rect x="48" y="12" width="224" height="236" rx="18" fill="#213e4b"/><rect x="61" y="25" width="198" height="63" rx="9" fill="#10303f" stroke="#65d6c5"/><circle cx="76" cy="39" r="4" fill="#6ce3ab"/><text x="160" y="45" text-anchor="middle" fill="#9ce8d4" font-size="11" font-weight="bold">ABS • PAINEL DIGITAL</text><text id="screen1" x="160" y="63" text-anchor="middle" fill="white" font-size="12">Aguardando pedido</text><text id="screen2" x="160" y="77" text-anchor="middle" fill="#9ce8d4" font-size="10">PDV conectado</text><rect x="83" y="99" width="154" height="131" rx="12" fill="#112b38"/><rect x="146" y="105" width="28" height="15" rx="4" fill="#9eb4bc"/><rect x="153" y="119" width="14" height="11" rx="2" fill="#758e98"/><path id="stream" d="M160 130V177" stroke="#fbb847" stroke-width="7" stroke-linecap="round"/><g id="cup" opacity="0"><path d="M131 156L139 214H181L189 156Z" fill="#e4f6f4" stroke="#c0d8d8" stroke-width="2"/><clipPath id="cupclip"><path d="M131 156L139 214H181L189 156Z"/></clipPath><rect id="cupLiquid" x="130" y="214" width="60" height="0" fill="#ecb144" clip-path="url(#cupclip)"/><g id="cubes" opacity="0" fill="#e9fbff" stroke="#b1dbe2"><rect x="143" y="178" width="10" height="10" rx="2" transform="rotate(-14 148 183)"/><rect x="157" y="184" width="10" height="10" rx="2"/><rect x="169" y="175" width="10" height="10" rx="2" transform="rotate(13 174 180)"/></g><g id="lid" opacity="0"><rect x="129" y="151" width="62" height="7" rx="3" fill="#c2d9df" stroke="#a1b7bf" stroke-width=".8"/><ellipse id="lidHole" cx="160" cy="153" rx="5" ry="1.6" fill="#213e4b" opacity="0"/></g><g id="cupLabel"><rect x="134" y="194" width="52" height="13" rx="2" fill="#fff" opacity=".95"/><text id="cupNumber" x="160" y="203" font-size="7" text-anchor="middle" font-weight="bold" fill="#102c40"></text></g></g><rect x="95" y="220" width="130" height="6" rx="3" fill="#57717b"/></svg></div><div class="refill-console">
 <div class="console-display"><small>REFIL • ACESSO POR QR CODE</small><div id="refillClock">--:--</div><p id="refillMessage" aria-live="polite">Aguardando emissão do ticket</p></div>
 <div class="choice-label">Escolha sua bebida</div><div id="drinkButtons" class="drink-buttons"></div>
@@ -1413,5 +1432,84 @@ function scanTicket(){if(!ticketData||remaining()<=0||refillBusy)return;unlockAu
 function refillDrink(name){if(!authorized||!remaining()||running||refillBusy)return;unlockAudio();refillBusy=true;const generation=refillGeneration;syncRefill();$('refillMessage').textContent='Preparando '+name;screen('Preparando refil',ticketData.customer+' • '+name);setCup(true);setCupName(ticketData.customer);$('cubes').classList.remove('dropped');$('lid').classList.remove('descending');$('lid').setAttribute('opacity','0');$('cupLiquid').setAttribute('height','0');$('cupLiquid').setAttribute('y','214');$('cubes').setAttribute('opacity',$('refillIce').checked?'1':'0');$('stream').classList.add('pouring');$('cupLiquid').setAttribute('fill',drinkColor(name));requestAnimationFrame(()=>{if(generation!==refillGeneration)return;$('cupLiquid').setAttribute('height','48');$('cupLiquid').setAttribute('y','166')});log('Refil iniciado • '+name+' • '+($('refillIce').checked?'com gelo':'sem gelo'));refillTimer=setTimeout(()=>{if(generation!==refillGeneration)return;$('stream').classList.remove('pouring');screen('Refil pronto',ticketData.customer+' • retire seu copo');beep();refillBusy=false;authorized=false;$('refillIce').checked=false;if(remaining()){$('refillMessage').textContent='Retire seu copo • valide novamente para outro refil';$('ticketHint').textContent='O mesmo ticket pode ser usado durante o tempo restante.'}syncRefill();log('Refil concluído • '+name)},2400)}
 function initRefill(){[...sodas,...juices].forEach(name=>{const btn=document.createElement('button');btn.type='button';btn.disabled=true;const led=document.createElement('span');led.className='led';btn.append(led,document.createTextNode(name));btn.onclick=()=>refillDrink(name);$('drinkButtons').append(btn)});$('ticket').onclick=()=>{if(suppressTicketClick){suppressTicketClick=false;return}scanTicket()};$('reader').onclick=scanTicket;$('ticket').ondragstart=e=>{if(ticketData)e.dataTransfer.setData('text/plain',ticketData.token)};$('reader').ondragover=e=>{if(remaining()){e.preventDefault();$('reader').classList.add('over')}};$('reader').ondragleave=()=>$('reader').classList.remove('over');$('reader').ondrop=e=>{e.preventDefault();$('reader').classList.remove('over');if(ticketData&&e.dataTransfer.getData('text/plain')===ticketData.token)scanTicket()};$('ticket').addEventListener('pointerdown',e=>{if(e.button!==0)return;suppressTicketClick=false;pointerStart={x:e.clientX,y:e.clientY};$('ticket').setPointerCapture(e.pointerId)});$('ticket').addEventListener('pointermove',e=>{if(!pointerStart)return;if(!ghost&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8){suppressTicketClick=true;ghost=$('ticket').cloneNode(true);ghost.removeAttribute('id');ghost.querySelector('canvas').removeAttribute('id');ghost.querySelector('canvas').getContext('2d').drawImage($('qr'),0,0);Object.assign(ghost.style,{position:'fixed',width:'110px',zIndex:'9999',pointerEvents:'none',animation:'none'});document.body.append(ghost)}if(ghost){ghost.style.left=e.clientX-55+'px';ghost.style.top=e.clientY-45+'px';const r=$('reader').getBoundingClientRect();$('reader').classList.toggle('over',e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)}});function endPointer(e){$('reader').classList.remove('over');if(ghost){const r=$('reader').getBoundingClientRect();if(e.type!=='pointercancel'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)scanTicket();ghost.remove();ghost=null}pointerStart=null;setTimeout(()=>{suppressTicketClick=false},0)}$('ticket').addEventListener('pointerup',endPointer);$('ticket').addEventListener('pointercancel',endPointer);$('expireDemo').onclick=()=>{if(ticketData){ticketData.expires=Date.now();syncRefill()}};setInterval(syncRefill,250)}
 
-$('type').onchange=update;fields.filter(x=>x!=='type').forEach(id=>$(id).onchange=preview);$('start').onclick=()=>{unlockAudio();reset();order=capture();nextOrder++;running=true;controls(true);next()};$('reset').onclick=()=>{reset();nextCustomer();preview()};$('pause').onclick=()=>{if(!running)return;if(!paused){paused=true;clearTimeout(timer);$('flow').classList.add('graph-paused');$('pause').textContent='Continuar';$('status').textContent='Simulação pausada';$('stream').classList.remove('pouring')}else{paused=false;$('flow').classList.remove('graph-paused');$('pause').textContent='Pausar';if(idx===9)tick();else if(idx===1&&order.scenario==='fail')finish(true);else next()}};initRefill();update();reset();$('introClose').onclick=()=> $('introDialog').close();$('introStart').onclick=()=> $('introDialog').close();$('introDialog').addEventListener('close',()=>{$('machineGuide').hidden=false});$('introDialog').showModal();$('requestBpmn').onclick=()=> $('bpmnDialog').showModal();$('bpmnClose').onclick=()=> $('bpmnDialog').close();
+$('type').onchange=update;fields.filter(x=>x!=='type').forEach(id=>$(id).onchange=preview);$('start').onclick=()=>{unlockAudio();reset();order=capture();nextOrder++;running=true;controls(true);next()};$('reset').onclick=()=>{reset();nextCustomer();preview()};$('pause').onclick=()=>{if(!running)return;if(!paused){paused=true;clearTimeout(timer);$('flow').classList.add('graph-paused');$('pause').textContent='Continuar';$('status').textContent='Simulação pausada';$('stream').classList.remove('pouring')}else{paused=false;$('flow').classList.remove('graph-paused');$('pause').textContent='Pausar';if(idx===9)tick();else if(idx===1&&order.scenario==='fail')finish(true);else next()}};initRefill();update();reset();$('introClose').onclick=()=> $('introDialog').close();$('introStart').onclick=()=> $('introDialog').close();
+const orderGuideSteps = [
+  ['code', 'Coloque o nome do cliente.'],
+  ['scenario', 'Escolha o cenário.'],
+  ['type', 'Selecione a bebida.'],
+  ['flavor', 'Escolha o sabor.'],
+  ['size', 'Selecione o volume.'],
+  ['ice', 'Escolha com gelo ou sem gelo.'],
+  ['mode', 'Escolha a modalidade: restaurante ou delivery.'],
+  ['start', 'Clique em Simular pedido para enviar à máquina ABS.'],
+];
+const mobileOrderGuide = matchMedia('(max-width: 720px)');
+let orderGuideIndex = -1;
+
+function showOrderGuide(index, reveal = false) {
+  const previous = document.querySelector('.order-panel .guide-target');
+  if (previous) {
+    previous.classList.remove('guide-target');
+    previous.removeAttribute('aria-describedby');
+  }
+
+  const cue = $('orderGuide');
+  const nextButton = $('orderGuideNext');
+  cue.querySelector('.order-guide-finger').textContent = index === orderGuideSteps.length ? '👇' : '👆';
+  orderGuideIndex = index;
+  if (index === orderGuideSteps.length) {
+    $('machineGuide').hidden = true;
+    $('orderGuideText').textContent = 'Pedido enviado. Acompanhe o resultado na máquina ABS.';
+    nextButton.hidden = true;
+    document.querySelector('.machine-heading').append(cue);
+    cue.hidden = false;
+    if (mobileOrderGuide.matches) {
+      document.querySelector('.machine-panel').scrollIntoView({block:'start'});
+    }
+    return;
+  }
+
+  $('machineGuide').hidden = false;
+  const [id, instruction] = orderGuideSteps[index];
+  const target = $(id);
+  const anchor = target.closest('.two') ? target.parentElement : target;
+  if (cue.parentElement !== anchor.parentElement || cue.previousElementSibling !== anchor) {
+    anchor.after(cue);
+  }
+  $('orderGuideText').textContent = instruction;
+  nextButton.hidden = id === 'start';
+  target.classList.add('guide-target');
+  target.setAttribute('aria-describedby', 'orderGuideText');
+  cue.hidden = false;
+
+  if (reveal) {
+    cue.scrollIntoView({block:'nearest'});
+    target.scrollIntoView({block:'nearest'});
+    if (!mobileOrderGuide.matches) target.focus({preventScroll:true});
+  }
+}
+
+$('orderGuideNext').addEventListener('click', () => showOrderGuide(orderGuideIndex + 1, true));
+orderGuideSteps.forEach(([id], index) => {
+  const field = $(id);
+  field.addEventListener('focus', () => {
+    if (orderGuideIndex < 0 || orderGuideIndex >= orderGuideSteps.length ||
+        orderGuideIndex === index || running || !field.matches(':focus-visible')) return;
+    showOrderGuide(index);
+  });
+  if (field.tagName === 'SELECT') {
+    field.addEventListener('change', () => {
+      if (orderGuideIndex >= 0 && orderGuideIndex < orderGuideSteps.length && !running) showOrderGuide(index + 1, true);
+    });
+  }
+});
+$('code').addEventListener('keydown', event => {
+  if (event.key === 'Enter' && orderGuideIndex === 0) {
+    event.preventDefault();
+    showOrderGuide(1, true);
+  }
+});
+$('start').addEventListener('click', () => showOrderGuide(orderGuideSteps.length));
+$('reset').addEventListener('click', () => showOrderGuide(0, true));
+$('introDialog').addEventListener('close',()=>showOrderGuide(0,true));$('introDialog').showModal();$('requestBpmn').onclick=()=> $('bpmnDialog').showModal();$('bpmnClose').onclick=()=> $('bpmnDialog').close();
 </script></html>
