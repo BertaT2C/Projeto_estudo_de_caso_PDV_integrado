@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABS | Simulador de bebidas</title><style>
-:root{--navy:#102c40;--teal:#087e83;--muted:#607986;--line:#d9e5e8;--bg:#eef5f5}*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Arial,sans-serif;color:var(--navy);background:var(--bg)}header{background:#102c40;color:white;padding:25px max(22px,calc((100vw - 1320px)/2));}header small{color:#8ce3db;font-weight:700;letter-spacing:2px}h1{margin:5px 0;font-size:clamp(25px,4vw,40px);letter-spacing:-1px}header p{margin:5px 0;color:#d0e5eb}.wrap{max-width:1380px;margin:auto;padding:22px;display:grid;grid-template-columns:340px 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #123d4510}h2{margin:0 0 12px;font-size:19px}label{display:block;font-weight:650;font-size:12px;color:var(--muted);margin:12px 0 4px}input,select,button{font:inherit}select,input{width:100%;padding:9px;border:1px solid #c5d8df;border-radius:9px;background:white;color:var(--navy)}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}button{border:1px solid #c6dce0;border-radius:9px;padding:9px 12px;background:white;color:var(--navy);font-weight:650;cursor:pointer}button.primary{background:#087e83;color:white;border-color:#087e83}button:disabled{opacity:.4;cursor:default}.machine{background:#e9f4f3;border-radius:13px;display:block;width:100%;max-height:280px}.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.step{position:relative;border:1px solid #d7e4e7;border-radius:13px;padding:13px;min-height:112px;background:#f8fbfb;cursor:pointer;transition:all .25s}.step:focus-visible{outline:3px solid #087e83}.step .num{font-size:11px;font-weight:800;letter-spacing:1px;color:#708791}.step h3{font-size:15px;margin:5px 0}.step p{font-size:12px;color:#566e7b;margin:0}.step.active{border:2px solid #087e83;background:#e0f7ef;box-shadow:0 0 0 4px #0d9b8f15;animation:pulse 1.1s infinite alternate}.step.done{border-color:#81c8bc;background:#edf9f4}.step.done .num{color:#087e83}.step.skip{opacity:.44}.step.warn{background:#fff4dc;border-color:#d6a145}.step.error{background:#fff0ee;border-color:#d76862}@keyframes pulse{to{box-shadow:0 0 0 6px #0d9b8f29}}.branch{font-size:11px;color:#536f7b;margin:3px 0 12px;display:flex;gap:7px;flex-wrap:wrap}.branch span{background:#eef4f5;border-radius:6px;padding:5px 8px}.branch .chosen{background:#d7f2e8;color:#08625d;font-weight:700}.progress{height:6px;background:#e3eded;border-radius:8px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:#0c928a;transition:width .35s}.info{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px}.info p{margin:5px 0}.log{max-height:148px;overflow:auto;font-size:12px;color:#42616c}.log div{padding:5px 0;border-bottom:1px solid #edf2f3}.foot{max-width:1380px;margin:0 auto 25px;padding:0 22px;font-size:12px;color:#566e7b}details{background:white;border:1px solid var(--line);padding:12px;border-radius:10px;margin-top:10px}summary{cursor:pointer;font-weight:700}details img{width:100%;min-width:1000px} .source{overflow:auto}#status{font-weight:700;font-size:13px;color:#087e83}#cupLiquid{transition:height .8s,y .8s,fill .3s}#stream{opacity:0}#stream.pouring{opacity:1;animation:pour .3s infinite alternate}@keyframes pour{to{opacity:.45}}@media(max-width:850px){.wrap{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.wrap{padding:10px}.panel{padding:12px}.step{padding:9px}.step h3{font-size:14px}}
+:root{--navy:#102c40;--teal:#087e83;--muted:#607986;--line:#d9e5e8;--bg:#eef5f5}*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Arial,sans-serif;color:var(--navy);background:var(--bg)}header{background:#102c40;color:white;padding:25px max(22px,calc((100vw - 1320px)/2));}header small{color:#8ce3db;font-weight:700;letter-spacing:2px}h1{margin:5px 0;font-size:clamp(25px,4vw,40px);letter-spacing:-1px}header p{margin:5px 0;color:#d0e5eb}.wrap{max-width:1380px;margin:auto;padding:22px;display:grid;grid-template-columns:340px 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #123d4510}h2{margin:0 0 12px;font-size:19px}label{display:block;font-weight:650;font-size:12px;color:var(--muted);margin:12px 0 4px}input,select,button{font:inherit}select,input{width:100%;padding:9px;border:1px solid #c5d8df;border-radius:9px;background:white;color:var(--navy)}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}button{border:1px solid #c6dce0;border-radius:9px;padding:9px 12px;background:white;color:var(--navy);font-weight:650;cursor:pointer}button.primary{background:#087e83;color:white;border-color:#087e83}button:disabled{opacity:.4;cursor:default}.machine{background:#e9f4f3;border-radius:13px;display:block;width:100%;max-height:280px}.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.step{position:relative;border:1px solid #d7e4e7;border-radius:13px;padding:13px;min-height:112px;background:#f8fbfb;cursor:pointer;transition:all .25s}.step:focus-visible{outline:3px solid #087e83}.step .num{font-size:11px;font-weight:800;letter-spacing:1px;color:#708791}.step h3{font-size:15px;margin:5px 0}.step p{font-size:12px;color:#566e7b;margin:0}.step.active{border:2px solid #087e83;background:#e0f7ef;box-shadow:0 0 0 4px #0d9b8f15;animation:pulse 1.1s infinite alternate}.step.done{border-color:#81c8bc;background:#edf9f4}.step.done .num{color:#087e83}.step.skip{opacity:.44}.step.warn{background:#fff4dc;border-color:#d6a145}.step.error{background:#fff0ee;border-color:#d76862}@keyframes pulse{to{box-shadow:0 0 0 6px #0d9b8f29}}.branch{font-size:11px;color:#536f7b;margin:3px 0 12px;display:flex;gap:7px;flex-wrap:wrap}.branch span{background:#eef4f5;border-radius:6px;padding:5px 8px}.branch .chosen{background:#d7f2e8;color:#08625d;font-weight:700}.progress{height:6px;background:#e3eded;border-radius:8px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:#0c928a;transition:width .35s}.info{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px}.info p{margin:5px 0}.log{max-height:148px;overflow:auto;font-size:12px;color:#42616c}.log div{padding:5px 0;border-bottom:1px solid #edf2f3}.foot{max-width:1380px;margin:0 auto 25px;padding:0 22px;font-size:12px;color:#566e7b}details{background:white;border:1px solid var(--line);padding:12px;border-radius:10px;margin-top:10px}summary{cursor:pointer;font-weight:700}details img{width:100%;min-width:1000px} .source{overflow:auto}#status{font-weight:700;font-size:13px;color:#087e83}#cupLiquid{transition:height .48s,y .48s,fill .3s}#stream{opacity:0}#stream.pouring{opacity:1;animation:pour .3s infinite alternate}@keyframes pour{to{opacity:.45}}@media(max-width:850px){.wrap{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.wrap{padding:10px}.panel{padding:12px}.step{padding:9px}.step h3{font-size:14px}}
 
 .wrap{max-width:1660px;grid-template-columns:minmax(310px,1fr) minmax(390px,1.5fr) minmax(340px,1.05fr);align-items:start;gap:16px}
 .order-panel h2,.machine-panel h2{font-size:25px}
@@ -80,7 +80,7 @@
 .graph-svg .node.error rect{fill:#ffd6d6;stroke:#c51f32;stroke-width:3;animation:graphErrorPulse 1.1s infinite alternate}
 @keyframes graphErrorPulse{to{fill:#ff9fa8;filter:drop-shadow(0 0 5px #d3223866)}}
 @media(prefers-reduced-motion:reduce){.graph-svg .node.error rect{animation:none}}
-#lid.descending{animation:lidDescend .8s cubic-bezier(.2,.65,.4,1) both}
+#lid.descending{animation:lidDescend .30s cubic-bezier(.2,.65,.4,1) both}
 @keyframes lidDescend{from{transform:translateY(-34px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#lid.descending{animation:none}}
  
@@ -89,9 +89,9 @@
 #pdvNumber{font-size:20px;color:#e7fff8}#pdvState{font-size:14px}#pdvAlert{background:#fff0ca;color:#694309;padding:8px;border-radius:6px;font-weight:700}
 #pdvAlert[hidden]{display:none}.pdv-display.ready{border-color:#17ba83;background:#075746}.pdv-display.failure{border-color:#e34c5c;background:#6d1723;animation:pdvPulse 1s infinite alternate}.pdv-display.failure #pdvAlert{background:#ffd6da;color:#790c19}
 @keyframes pdvPulse{to{box-shadow:0 0 0 4px #e34c5c55}}
-#cup.released{animation:cupRelease .85s cubic-bezier(.25,.65,.4,1) both}
+#cup.released{animation:cupRelease .32s cubic-bezier(.25,.65,.4,1) both}
 @keyframes cupRelease{from{transform:translateY(-54px);opacity:0}to{transform:translateY(0);opacity:1}}
-#cubes.dropped{animation:iceDrop .45s ease-in both}
+#cubes.dropped{animation:iceDrop .20s ease-in both}
 @keyframes iceDrop{from{transform:translateY(-42px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#cup.released,#cubes.dropped,.pdv-display.failure{animation:none}}
 
@@ -141,6 +141,23 @@
   .order-guide-finger,.machine-heading .order-guide .guide-arrow{display:none}
 }
 @media(prefers-reduced-motion:reduce){.order-guide-finger{animation:none}}
+
+.order-panel h2{font-size:clamp(24px,2.2vw,30px)}
+.order-panel label{font-size:clamp(16px,1.3vw,18px);line-height:1.25;color:#284e5d}
+.order-panel input,.order-panel select{font-size:clamp(16px,1.3vw,18px);min-width:0}
+.order-panel .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.order-panel .two > div:not(.order-guide){grid-row:1;min-width:0}
+.order-panel .two > .order-guide{grid-row:2}
+.order-guide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;padding:29px 8px 7px}
+.order-guide-finger{position:absolute;left:var(--guide-position,50%);top:1px;translate:-50% 0;font-size:23px;line-height:1;animation:none}
+#orderGuideText{align-self:center}
+.order-guide button{min-height:36px;font-size:12px;padding:4px 8px}
+.machine-heading .order-guide{padding-top:31px}
+@media(max-width:720px){
+  .order-panel input,.order-panel select{padding-inline:6px}
+  .order-guide-finger{display:block}
+  .order-guide button{min-width:44px;min-height:44px}
+}
 </style><header><small>PROCESSO DIGITAL • SIMULAÇÃO</small><h1>Máquina de bebidas ABS</h1><p>Do pedido no PDV à retirada da bebida e ao refil por QR Code.</p><p style="margin-top:10px;font-size:14px;color:#e2f5f3">Discovery e todo o processo realizados por <strong>Berta Batista</strong>.</p></header><dialog id="bpmnDialog" class="intro-dialog" aria-labelledby="bpmnTitle"><button type="button" class="intro-close" id="bpmnClose" aria-label="Fechar solicitação">×</button><h2 id="bpmnTitle">Solicitar acesso ao BPMN</h2><p>Informe seu nome e e-mail para solicitar o fluxo completo. Berta Batista avaliará o pedido e poderá encaminhar o material.</p><form action="https://formsubmit.co/bertareg@hotmail.com" method="POST"><input type="hidden" name="_next" value="https://bertat2c.github.io/projetos/abs/"><input type="hidden" name="_subject" value="Solicitação de acesso ao BPMN — Máquina ABS"><input type="hidden" name="Projeto" value="Máquina ABS — Fluxo operacional completo"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><label>Nome<input name="nome" autocomplete="name" maxlength="100" required></label><label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="primary">Solicitar acesso</button></form></dialog><dialog id="introDialog" class="intro-dialog postit" aria-labelledby="introTitle"><button type="button" class="intro-close" id="introClose" aria-label="Fechar">×</button><h2 id="introTitle">Simule um envio de pedido à máquina ABS</h2><p>Configure o pedido no ponto de venda (caixa) e acompanhe o preparo da bebida, a retirada e o refil por QR Code.</p><button type="button" id="introStart" class="primary">Começar simulação</button></dialog><main class="wrap"><section class="panel order-panel"><div id="orderGuide" class="order-guide" hidden><span class="order-guide-finger" aria-hidden="true">👆</span><span id="orderGuideText" role="status" aria-live="polite"></span><button type="button" id="orderGuideNext" aria-label="Ir para o próximo campo"><span class="guide-next-label">Próximo</span><span class="guide-arrow" aria-hidden="true">↓</span></button></div><h2>Ponto de venda (caixa)</h2><div id="pdvDisplay" class="pdv-display" role="status" aria-live="polite"><small>STATUS DO PEDIDO • ABS</small><strong id="pdvNumber">Aguardando pedido</strong><span id="pdvState">PDV conectado</span><span id="pdvAlert" hidden></span></div><div class="two"><div><label for="code">Nome do cliente</label><input id="code" value="Carlos" maxlength="32" autocomplete="off"></div><div><label for="scenario">Cenário</label><select id="scenario"><option value="ok">Normal</option><option value="stock">Estoque mínimo</option><option value="fail">Falha no envio</option></select></div></div><div class="two"><div><label for="type">Bebida</label><select id="type"><option>Suco</option><option>Refrigerante</option></select></div><div><label for="flavor">Sabor</label><select id="flavor"></select></div></div><div class="two"><div><label for="size">Volume</label><select id="size"></select></div><div><label for="ice">Gelo</label><select id="ice"><option value="yes">Com gelo</option><option value="no">Sem gelo</option></select></div></div><label for="mode">Modalidade</label><select id="mode"><option>Restaurante</option><option>Delivery</option></select><p class="order-note" id="deliveryNote" hidden>Entrega com tampa sem furo. O ticket do QR Code deve ser enviado junto com o motoboy.</p><div class="buttons"><button id="start" class="primary">▶ Simular pedido</button><button id="pause" disabled>Pausar</button><button id="reset">Reiniciar</button></div>
 </section><section class="panel machine-panel"><div class="machine-heading"><h2>Máquina ABS</h2><aside id="machineGuide" class="machine-guide postit" aria-label="Como simular um pedido" hidden><strong>Preencha os dados no ponto de venda (caixa).</strong><p>Clique em <b>Simular pedido</b> e veja o que acontece na máquina ABS.</p></aside></div><div class="cabinet"><div class="dispenser"><svg class="machine" viewBox="0 0 320 260" role="img" aria-label="Ilustração animada da máquina de bebidas"><rect x="48" y="12" width="224" height="236" rx="18" fill="#213e4b"/><rect x="61" y="25" width="198" height="63" rx="9" fill="#10303f" stroke="#65d6c5"/><circle cx="76" cy="39" r="4" fill="#6ce3ab"/><text x="160" y="45" text-anchor="middle" fill="#9ce8d4" font-size="11" font-weight="bold">ABS • PAINEL DIGITAL</text><text id="screen1" x="160" y="63" text-anchor="middle" fill="white" font-size="12">Aguardando pedido</text><text id="screen2" x="160" y="77" text-anchor="middle" fill="#9ce8d4" font-size="10">PDV conectado</text><rect x="83" y="99" width="154" height="131" rx="12" fill="#112b38"/><rect x="146" y="105" width="28" height="15" rx="4" fill="#9eb4bc"/><rect x="153" y="119" width="14" height="11" rx="2" fill="#758e98"/><path id="stream" d="M160 130V177" stroke="#fbb847" stroke-width="7" stroke-linecap="round"/><g id="cup" opacity="0"><path d="M131 156L139 214H181L189 156Z" fill="#e4f6f4" stroke="#c0d8d8" stroke-width="2"/><clipPath id="cupclip"><path d="M131 156L139 214H181L189 156Z"/></clipPath><rect id="cupLiquid" x="130" y="214" width="60" height="0" fill="#ecb144" clip-path="url(#cupclip)"/><g id="cubes" opacity="0" fill="#e9fbff" stroke="#b1dbe2"><rect x="143" y="178" width="10" height="10" rx="2" transform="rotate(-14 148 183)"/><rect x="157" y="184" width="10" height="10" rx="2"/><rect x="169" y="175" width="10" height="10" rx="2" transform="rotate(13 174 180)"/></g><g id="lid" opacity="0"><rect x="129" y="151" width="62" height="7" rx="3" fill="#c2d9df" stroke="#a1b7bf" stroke-width=".8"/><ellipse id="lidHole" cx="160" cy="153" rx="5" ry="1.6" fill="#213e4b" opacity="0"/></g><g id="cupLabel"><rect x="134" y="194" width="52" height="13" rx="2" fill="#fff" opacity=".95"/><text id="cupNumber" x="160" y="203" font-size="7" text-anchor="middle" font-weight="bold" fill="#102c40"></text></g></g><rect x="95" y="220" width="130" height="6" rx="3" fill="#57717b"/></svg></div><div class="refill-console">
 <div class="console-display"><small>REFIL • ACESSO POR QR CODE</small><div id="refillClock">--:--</div><p id="refillMessage" aria-live="polite">Aguardando emissão do ticket</p></div>
@@ -1401,7 +1418,7 @@ module.exports = QRCode;
 </script>
 <script>
 const $=id=>document.getElementById(id), get=id=>$(id).value;let steps=[],idx=-1,timer=null,paused=false,running=false,left=0,order={};const fields=['code','scenario','type','flavor','size','ice','mode'];const sodas=['Coca-Cola','Coca-Cola Zero','Guaraná','Fanta Laranja','Fanta Uva','Sprite','Sprite Zero'];const juices=['Suco de Uva','Suco de Laranja'];const customerNames=['Carlos','Maria','Eduarda','Lucas','Ana','Rafael','Juliana','Pedro','Camila','Gabriel'];let customerIndex=0,nextOrder=324;function nextCustomer(){customerIndex=(customerIndex+1)%customerNames.length;$('code').value=customerNames[customerIndex]}function options(id,a){$(id).innerHTML='';a.forEach(v=>$(id).add(new Option(v,v)))}function update(){let j=get('type')==='Suco';options('flavor',j?juices:sodas);options('size',j?['300','500']:['300','500','700']);preview()}function capture(){return {code:String(nextOrder),customer:get('code').trim()||customerNames[customerIndex],scenario:get('scenario'),type:get('type'),flavor:get('flavor'),size:get('size'),ice:get('ice'),mode:get('mode')}}
-function build(o){let j=o.type==='Suco',cup=j?'plástico':'papel',lid=o.mode==='Restaurante'?'com furo':'sem furo';return [ ['PDV → ABS','Receber pedido de '+o.customer,'Integração com o sistema de ponto de venda; identificação do cliente e do código interno do pedido.','01'],['Validar envio',o.scenario==='fail'?'Falha no envio':'Pedido recebido','Cenário de falha: sinal sonoro e mensagem orientando nova tentativa ou suporte.','02'],['Verificar estoque',o.scenario==='stock'?'Alerta de reposição':'Estoque sem alerta','Se estoque mínimo: BIP sonoro e painel com aviso de reposição.','03'],['Painel digital','Buscar informações','Consultar dados do pedido e informar o início do preparo.','04'],['Selecionar bebida',o.type+' • '+o.flavor,'Suco: uva ou laranja. Refrigerantes: Coca-Cola, Coca-Cola Zero, Guaraná, Fanta e Sprite.','05'],['Selecionar copo',o.size+' mL • '+cup,'Suco usa copo plástico de 300 ou 500 mL. Refrigerante usa copo de papel de 300, 500 ou 700 mL.','06'],['Adicionar gelo',o.ice==='no'?'Sem gelo':j?'12 pedras de gelo':'6 pedras de gelo','Conforme a documentação: 12 pedras no suco, 6 no refrigerante ou nenhuma quando sem gelo.','07'],['Preparar bebida','Dosagem e enchimento','Painel digital sinaliza início do preparo.','08'],['Aplicar tampa',lid+' • '+o.size+' mL','Restaurante: tampa com furo. Delivery: tampa sem furo. Selecionar volume correspondente.','09'],['Aguardar','10 segundos','Evento temporizador de 10 segundos conforme o BPMN.','10'],['Avisar retirada','BIP + ticket QR Code','Painel avisa a retirada, emite sinal sonoro e imprime ticket com direito a refil por 30 minutos.','11'],['Retirar bebida','Pedido finalizado','Retirar a bebida embalada; final do processo.','12'] ];}
+function build(o){let j=o.type==='Suco',cup=j?'plástico':'papel',lid=o.mode==='Restaurante'?'com furo':'sem furo';return [ ['PDV → ABS','Receber pedido de '+o.customer,'Integração com o sistema de ponto de venda; identificação do cliente e do código interno do pedido.','01'],['Validar envio',o.scenario==='fail'?'Falha no envio':'Pedido recebido','Cenário de falha: sinal sonoro e mensagem orientando nova tentativa ou suporte.','02'],['Verificar estoque',o.scenario==='stock'?'Alerta de reposição':'Estoque sem alerta','Se estoque mínimo: BIP sonoro e painel com aviso de reposição.','03'],['Painel digital','Buscar informações','Consultar dados do pedido e informar o início do preparo.','04'],['Selecionar bebida',o.type+' • '+o.flavor,'Suco: uva ou laranja. Refrigerantes: Coca-Cola, Coca-Cola Zero, Guaraná, Fanta e Sprite.','05'],['Selecionar copo',o.size+' mL • '+cup,'Suco usa copo plástico de 300 ou 500 mL. Refrigerante usa copo de papel de 300, 500 ou 700 mL.','06'],['Adicionar gelo',o.ice==='no'?'Sem gelo':j?'12 pedras de gelo':'6 pedras de gelo','Conforme a documentação: 12 pedras no suco, 6 no refrigerante ou nenhuma quando sem gelo.','07'],['Preparar bebida','Dosagem e enchimento','Painel digital sinaliza início do preparo.','08'],['Aplicar tampa',lid+' • '+o.size+' mL','Restaurante: tampa com furo. Delivery: tampa sem furo. Selecionar volume correspondente.','09'],['Aguardar','Preparação em conclusão','A máquina avisa quando o pedido está pronto, após cerca de três segundos de simulação.','10'],['Avisar retirada','BIP + ticket QR Code','Painel avisa a retirada, emite sinal sonoro e imprime ticket com direito a refil por 30 minutos.','11'],['Retirar bebida','Pedido finalizado','Retirar a bebida embalada; final do processo.','12'] ];}
 function showSteps(){const f=$('flow');f.replaceChildren();steps.forEach((step,i)=>{const el=document.createElement('button');el.type='button';el.className='step';const num=document.createElement('span'),title=document.createElement('h3'),desc=document.createElement('p');num.className='num';num.textContent='ETAPA '+step[3];title.textContent=step[0];desc.textContent=step[1];el.append(num,title,desc);el.onclick=()=>detail(i);f.append(el)})}
 function markGraph(i,finished=false,failed=false){Array.from($('flow').children).forEach((el,k)=>{el.className='step';if(k<i||finished&&k===i)el.classList.add('done');if(k===i&&!finished)el.classList.add('active');if(order.scenario==='fail'&&i>=1){if(k===1)el.classList.add('error');if(k>1)el.classList.add('skip')}if(order.scenario==='stock'&&k===2&&i>=2)el.classList.add('warn')})}
 function detail(i){$('detailTitle').textContent=steps[i][0];$('detail').textContent=steps[i][2]}
@@ -1415,8 +1432,33 @@ function releaseCup(){setCup(true);setCupName(order.customer);$('cup').classList
 function paint(i){let s=steps[i];markGraph(i);$('bar').style.width=((i+1)/steps.length*100)+'%';detail(i);log(s[0]+': '+s[1]);screen(s[0],s[1]);if(i===0)pdvStatus('Enviado à máquina','','');if(i===1)pdvStatus(order.scenario==='fail'?'Falha no envio':'Recebido pela ABS',order.scenario==='fail'?'failure':'',order.scenario==='fail'?'Falha no envio • tente novamente ou acione o suporte':'');if(i===2&&order.scenario==='stock')pdvStatus('Em processamento','','Estoque mínimo • reposição necessária');if(i>=3&&i<10)pdvStatus('Preparando • '+order.flavor+' • '+order.size+' mL');if(i===5)releaseCup();if(i===6&&order.ice==='yes'){$('cubes').setAttribute('opacity','1');$('cubes').classList.add('dropped')}if(i===7){$('stream').classList.add('pouring');$('cupLiquid').setAttribute('fill',drinkColor(order.flavor));$('cupLiquid').setAttribute('height','48');$('cupLiquid').setAttribute('y','166')}if(i===8){$('stream').classList.remove('pouring');$('lid').setAttribute('opacity','1');$('lidHole').setAttribute('opacity',order.mode==='Restaurante'?'1':'0');$('lid').classList.add('descending')}if(i===2&&order.scenario==='stock')beep();if(i===10){pdvStatus('Bebida pronta para retirada','ready');screen('Pedido #'+order.code,'Pronto para retirar');beep();issueTicket()}if(i===11){setCup(false);pdvStatus('Bebida retirada','ready')}}
 function controls(on){fields.forEach(id=>$(id).disabled=on);$('start').disabled=on;$('pause').disabled=!on;$('pause').textContent='Pausar'}
 function finish(fail){running=false;paused=false;clearTimeout(timer);controls(false);$('stream').classList.remove('pouring');if(fail){markGraph(1,true,true);beep();screen('Falha no envio','Tente novamente ou contate o suporte');log('BIP sonoro • mensagem de falha');$('bar').style.background='#d76862'}else{markGraph(11,true);screen(order.customer,'Bebida retirada');$('bar').style.width='100%';if(authorized)$('refillMessage').textContent='QR Code válido • escolha a bebida';syncRefill()}nextCustomer()}
-function schedule(ms,fn){left=ms;timer=setTimeout(fn,ms)}function tick(){if(paused||!running)return;if(left>0){screen('Aguardar retirada',Math.ceil(left/1000)+' segundos');left-=1000;timer=setTimeout(tick,1000)}else next()}
-function next(){if(!running||paused)return;idx++;if(idx>=steps.length){finish(false);return}paint(idx);if(idx===1&&order.scenario==='fail'){schedule(1500,()=>finish(true));return}if(idx===9){left=10000;tick()}else schedule(idx===7?1900:1000,next)}
+
+let stepDueAt = 0;
+let stepCallback;
+const preparationDelays = [110, 110, 110, 110, 110, 340, 220, 550, 350, 990];
+
+function schedule(ms, fn) {
+  stepCallback = fn;
+  stepDueAt = performance.now() + ms;
+  timer = setTimeout(fn, ms);
+}
+
+function next() {
+  if (!running || paused) return;
+  idx++;
+  if (idx >= steps.length) {
+    finish(false);
+    return;
+  }
+
+  paint(idx);
+  if (idx === 1 && order.scenario === 'fail') {
+    schedule(600, () => finish(true));
+    return;
+  }
+
+  schedule(preparationDelays[idx] ?? (idx === 10 ? 650 : 150), next);
+}
 function reset(){$('cubes').classList.remove('dropped');$('flow').classList.remove('graph-paused');clearRefill();clearTimeout(timer);running=false;paused=false;idx=-1;controls(false);$('log').textContent='Nenhum pedido executado.';$('bar').style.width='0';$('bar').style.background='';$('cupLiquid').setAttribute('height','0');$('cupLiquid').setAttribute('y','214');$('lid').classList.remove('descending');$('lid').setAttribute('opacity','0');$('cubes').setAttribute('opacity','0');$('stream').classList.remove('pouring');setCup(false);$('cupNumber').textContent='';pdvStatus('PDV conectado','','');screen('Aguardando pedido','PDV conectado');$('detailTitle').textContent='Explore as etapas';$('detail').textContent='Clique em uma etapa para consultar seu funcionamento ou execute uma simulação automática.';preview()}
 
 let audioContext, ticketData=null, authorized=false, refillBusy=false, refillTimer=null, refillGeneration=0, pointerStart=null, ghost=null, suppressTicketClick=false;
@@ -1432,10 +1474,27 @@ function scanTicket(){if(!ticketData||remaining()<=0||refillBusy)return;unlockAu
 function refillDrink(name){if(!authorized||!remaining()||running||refillBusy)return;unlockAudio();refillBusy=true;const generation=refillGeneration;syncRefill();$('refillMessage').textContent='Preparando '+name;screen('Preparando refil',ticketData.customer+' • '+name);setCup(true);setCupName(ticketData.customer);$('cubes').classList.remove('dropped');$('lid').classList.remove('descending');$('lid').setAttribute('opacity','0');$('cupLiquid').setAttribute('height','0');$('cupLiquid').setAttribute('y','214');$('cubes').setAttribute('opacity',$('refillIce').checked?'1':'0');$('stream').classList.add('pouring');$('cupLiquid').setAttribute('fill',drinkColor(name));requestAnimationFrame(()=>{if(generation!==refillGeneration)return;$('cupLiquid').setAttribute('height','48');$('cupLiquid').setAttribute('y','166')});log('Refil iniciado • '+name+' • '+($('refillIce').checked?'com gelo':'sem gelo'));refillTimer=setTimeout(()=>{if(generation!==refillGeneration)return;$('stream').classList.remove('pouring');screen('Refil pronto',ticketData.customer+' • retire seu copo');beep();refillBusy=false;authorized=false;$('refillIce').checked=false;if(remaining()){$('refillMessage').textContent='Retire seu copo • valide novamente para outro refil';$('ticketHint').textContent='O mesmo ticket pode ser usado durante o tempo restante.'}syncRefill();log('Refil concluído • '+name)},2400)}
 function initRefill(){[...sodas,...juices].forEach(name=>{const btn=document.createElement('button');btn.type='button';btn.disabled=true;const led=document.createElement('span');led.className='led';btn.append(led,document.createTextNode(name));btn.onclick=()=>refillDrink(name);$('drinkButtons').append(btn)});$('ticket').onclick=()=>{if(suppressTicketClick){suppressTicketClick=false;return}scanTicket()};$('reader').onclick=scanTicket;$('ticket').ondragstart=e=>{if(ticketData)e.dataTransfer.setData('text/plain',ticketData.token)};$('reader').ondragover=e=>{if(remaining()){e.preventDefault();$('reader').classList.add('over')}};$('reader').ondragleave=()=>$('reader').classList.remove('over');$('reader').ondrop=e=>{e.preventDefault();$('reader').classList.remove('over');if(ticketData&&e.dataTransfer.getData('text/plain')===ticketData.token)scanTicket()};$('ticket').addEventListener('pointerdown',e=>{if(e.button!==0)return;suppressTicketClick=false;pointerStart={x:e.clientX,y:e.clientY};$('ticket').setPointerCapture(e.pointerId)});$('ticket').addEventListener('pointermove',e=>{if(!pointerStart)return;if(!ghost&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8){suppressTicketClick=true;ghost=$('ticket').cloneNode(true);ghost.removeAttribute('id');ghost.querySelector('canvas').removeAttribute('id');ghost.querySelector('canvas').getContext('2d').drawImage($('qr'),0,0);Object.assign(ghost.style,{position:'fixed',width:'110px',zIndex:'9999',pointerEvents:'none',animation:'none'});document.body.append(ghost)}if(ghost){ghost.style.left=e.clientX-55+'px';ghost.style.top=e.clientY-45+'px';const r=$('reader').getBoundingClientRect();$('reader').classList.toggle('over',e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)}});function endPointer(e){$('reader').classList.remove('over');if(ghost){const r=$('reader').getBoundingClientRect();if(e.type!=='pointercancel'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)scanTicket();ghost.remove();ghost=null}pointerStart=null;setTimeout(()=>{suppressTicketClick=false},0)}$('ticket').addEventListener('pointerup',endPointer);$('ticket').addEventListener('pointercancel',endPointer);$('expireDemo').onclick=()=>{if(ticketData){ticketData.expires=Date.now();syncRefill()}};setInterval(syncRefill,250)}
 
-$('type').onchange=update;fields.filter(x=>x!=='type').forEach(id=>$(id).onchange=preview);$('start').onclick=()=>{unlockAudio();reset();order=capture();nextOrder++;running=true;controls(true);next()};$('reset').onclick=()=>{reset();nextCustomer();preview()};$('pause').onclick=()=>{if(!running)return;if(!paused){paused=true;clearTimeout(timer);$('flow').classList.add('graph-paused');$('pause').textContent='Continuar';$('status').textContent='Simulação pausada';$('stream').classList.remove('pouring')}else{paused=false;$('flow').classList.remove('graph-paused');$('pause').textContent='Pausar';if(idx===9)tick();else if(idx===1&&order.scenario==='fail')finish(true);else next()}};initRefill();update();reset();$('introClose').onclick=()=> $('introDialog').close();$('introStart').onclick=()=> $('introDialog').close();
+$('type').onchange=update;fields.filter(x=>x!=='type').forEach(id=>$(id).onchange=preview);$('start').onclick=()=>{unlockAudio();reset();order=capture();nextOrder++;running=true;controls(true);next()};$('reset').onclick=()=>{reset();nextCustomer();preview()};$('pause').onclick=()=>{
+  if (!running) return;
+  paused = !paused;
+  if (paused) {
+    left = Math.max(0, stepDueAt - performance.now());
+    clearTimeout(timer);
+    $('flow').classList.add('graph-paused');
+    $('pause').textContent = 'Continuar';
+    $('status').textContent = 'Simulação pausada';
+    $('stream').classList.remove('pouring');
+    return;
+  }
+  $('flow').classList.remove('graph-paused');
+  $('pause').textContent = 'Pausar';
+  screen(steps[idx][0], steps[idx][1]);
+  if (idx === 7) $('stream').classList.add('pouring');
+  schedule(left, stepCallback);
+};initRefill();update();reset();$('introClose').onclick=()=> $('introDialog').close();$('introStart').onclick=()=> $('introDialog').close();
 const orderGuideSteps = [
   ['code', 'Coloque o nome do cliente.'],
-  ['scenario', 'Escolha o cenário.'],
+  ['scenario', 'Inclua o cenário.'],
   ['type', 'Selecione a bebida.'],
   ['flavor', 'Escolha o sabor.'],
   ['size', 'Selecione o volume.'],
@@ -1446,6 +1505,18 @@ const orderGuideSteps = [
 const mobileOrderGuide = matchMedia('(max-width: 720px)');
 let orderGuideIndex = -1;
 
+
+function placeGuideFinger(cue, finger, position, previousRect) {
+  cue.style.setProperty('--guide-position', position);
+  if (!previousRect.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const nextRect = finger.getBoundingClientRect();
+  finger.getAnimations().forEach(animation => animation.cancel());
+  finger.animate([
+    {transform: `translate(${previousRect.left - nextRect.left}px,${previousRect.top - nextRect.top}px)`},
+    {transform: 'translate(0,0)'},
+  ], {duration:380, easing:'ease-out'});
+}
+
 function showOrderGuide(index, reveal = false) {
   const previous = document.querySelector('.order-panel .guide-target');
   if (previous) {
@@ -1455,7 +1526,10 @@ function showOrderGuide(index, reveal = false) {
 
   const cue = $('orderGuide');
   const nextButton = $('orderGuideNext');
-  cue.querySelector('.order-guide-finger').textContent = index === orderGuideSteps.length ? '👇' : '👆';
+  const finger = cue.querySelector('.order-guide-finger');
+  const previousRect = finger.getBoundingClientRect();
+  finger.getAnimations().forEach(animation => animation.cancel());
+  finger.textContent = index === orderGuideSteps.length ? '👇' : '👆';
   orderGuideIndex = index;
   if (index === orderGuideSteps.length) {
     $('machineGuide').hidden = true;
@@ -1466,13 +1540,15 @@ function showOrderGuide(index, reveal = false) {
     if (mobileOrderGuide.matches) {
       document.querySelector('.machine-panel').scrollIntoView({block:'start'});
     }
+    placeGuideFinger(cue, finger, '50%', previousRect);
     return;
   }
 
   $('machineGuide').hidden = false;
   const [id, instruction] = orderGuideSteps[index];
   const target = $(id);
-  const anchor = target.closest('.two') ? target.parentElement : target;
+  const row = target.closest('.two');
+  const anchor = row || target;
   if (cue.parentElement !== anchor.parentElement || cue.previousElementSibling !== anchor) {
     anchor.after(cue);
   }
@@ -1487,6 +1563,8 @@ function showOrderGuide(index, reveal = false) {
     target.scrollIntoView({block:'nearest'});
     if (!mobileOrderGuide.matches) target.focus({preventScroll:true});
   }
+  const position = row ? (row.firstElementChild.contains(target) ? '25%' : '75%') : '50%';
+  placeGuideFinger(cue, finger, position, previousRect);
 }
 
 $('orderGuideNext').addEventListener('click', () => showOrderGuide(orderGuideIndex + 1, true));
@@ -1502,6 +1580,15 @@ orderGuideSteps.forEach(([id], index) => {
       if (orderGuideIndex >= 0 && orderGuideIndex < orderGuideSteps.length && !running) showOrderGuide(index + 1, true);
     });
   }
+});
+
+let guideNameTimer;
+$('code').addEventListener('input', () => {
+  clearTimeout(guideNameTimer);
+  if (orderGuideIndex !== 0 || !$('code').value.trim()) return;
+  guideNameTimer = setTimeout(() => {
+    if (orderGuideIndex === 0 && !running && $('code').value.trim()) showOrderGuide(1);
+  }, 750);
 });
 $('code').addEventListener('keydown', event => {
   if (event.key === 'Enter' && orderGuideIndex === 0) {
